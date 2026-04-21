@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Nawigacja główna">
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <div>
+            <h1>Fixlink</h1>
+            <p id="brandTagline"></p>
+          </div>
+        </div>
+
+        <section class="role-switcher" aria-label="Wybór roli">
+          <p class="section-label" id="labelPerspective"></p>
+          <div class="role-buttons" id="roleButtons"></div>
+        </section>
+
+        <nav class="module-nav" aria-label="Moduły" id="moduleNav"></nav>
+
+        <section class="status-panel">
+          <p class="section-label" id="labelOperationalStatus"></p>
+          <div class="status-item">
+            <span id="labelAvailability"></span>
+            <strong class="ok" id="labelAvailabilityValue"></strong>
+          </div>
+          <div class="status-item">
+            <span id="labelSlaAlerts"></span>
+            <strong id="slaAlerts">2</strong>
+          </div>
+          <div class="status-item">
+            <span id="labelComplianceRisk"></span>
+            <strong id="complianceRisk" class="warn"></strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="eyebrowLabel"></p>
+            <h2 id="topbarTitle">Operator Platformy — Centrum Operacyjne</h2>
+          </div>
+          <div class="topbar-meta">
+            <span class="badge" id="badgeRegion"></span>
+            <span class="badge" id="badgeSupply"></span>
+            <span class="badge primary" id="badgeEngine"></span>
+            <label class="badge" for="languageSelect" id="languageLabel"></label>
+            <select id="languageSelect" class="badge"></select>
+          </div>
+        </header>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="KPI"></section>
+
+        <section class="content-area" id="contentArea" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <template id="tableTemplate">
+      <div class="card table-card">
+        <div class="card-head">
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

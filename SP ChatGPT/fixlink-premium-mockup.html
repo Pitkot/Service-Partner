@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixlink — Premium Web App Mockup</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg-2: #0d1728;
+      --panel: rgba(17, 26, 43, 0.86);
+      --panel-2: rgba(13, 22, 38, 0.95);
+      --stroke: rgba(255,255,255,0.08);
+      --stroke-2: rgba(255,255,255,0.14);
+      --text: #ecf2ff;
+      --muted: #9fb0cc;
+      --muted-2: #7e91af;
+      --accent: #77a8ff;
+      --accent-2: #66e1c7;
+      --accent-3: #b588ff;
+      --danger: #ff6e84;
+      --warn: #ffbf63;
+      --success: #69e4a5;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --blur: saturate(1.18) blur(18px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(119,168,255,0.16), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(181,136,255,0.16), transparent 24%),
+        radial-gradient(circle at 75% 78%, rgba(102,225,199,0.12), transparent 24%),
+        linear-gradient(160deg, #07101d 0%, #091223 38%, #0d1830 100%);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      position: relative;
+      background: linear-gradient(180deg, rgba(9,16,30,0.94), rgba(7,12,23,0.92));
+      border-right: 1px solid var(--stroke);
+      padding: 22px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 8px 18px;
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(119,168,255,0.96), rgba(102,225,199,0.9));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 12px 26px rgba(90,155,255,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.6);
+    }
+
+    .brand-mark::before {
+      width: 21px;
+      height: 7px;
+      left: 12px;
+      top: 14px;
+      transform: rotate(-35deg);
+    }
+
+    .brand-mark::after {
+      width: 13px;
+      height: 13px;
+      left: 20px;
+      top: 22px;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.14);
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-2);
+      padding: 0 8px;
+      margin-top: 6px;
+    }
+
+    .nav-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: 180ms ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--stroke);
+      transform: translateX(2px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(180deg, rgba(119,168,255,0.16), rgba(119,168,255,0.08));
+      border-color: rgba(119,168,255,0.26);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 28px rgba(61,102,184,0.18);
+    }
+
+    .nav-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 4px 8px 0;
+      line-height: 1.5;
+    }
+
+    .pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.06);
+      white-space: nowrap;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px;
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-footer h3,
+    .sidebar-footer p { margin: 0; }
+    .sidebar-footer h3 { font-size: 0.95rem; }
+    .sidebar-footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(12,20,35,0.78), rgba(12,20,35,0.2));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      z-index: 5;
+    }
+
+    .title-wrap h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .title-wrap p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.03);
+      min-width: 280px;
+      color: var(--muted);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .btn {
+      border: 1px solid var(--stroke-2);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: 180ms ease;
+      font-weight: 600;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(119,168,255,0.92), rgba(102,225,199,0.9));
+      color: #06101b;
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(86,158,255,0.25);
+    }
+
+    .btn.subtle {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    }
+
+    .content {
+      flex: 1;
+      overflow: auto;
+      padding: 24px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 260ms ease;
+    }
+
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(18,28,45,0.9), rgba(13,22,38,0.92));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel.soft {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px 0;
+    }
+
+    .panel-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .panel-body { padding: 20px 22px 22px; }
+
+    .premium-intro {
+      padding: 28px 28px 24px;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(119,168,255,0.18), transparent 34%),
+        radial-gradient(circle at 88% 25%, rgba(102,225,199,0.13), transparent 24%),
+        linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+      min-height: 260px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .premium-intro h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      max-width: 780px;
+    }
+
+    .premium-intro p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .meta-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      padding: 18px;
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -34px auto;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(119,168,255,0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .kpi-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .kpi-trend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .positive { color: var(--success); }
+    .warning { color: var(--warn); }
+    .danger { color: var(--danger); }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      transition: 180ms ease;
+    }
+
+    .list-row:hover {
+      transform: translateY(-1px);
+      border-color: rgba(119,168,255,0.2);
+    }
+
+    .avatar,
+    .dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(119,168,255,0.22), rgba(102,225,199,0.18));
+      border: 1px solid rgba(119,168,255,0.18);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .row-title { font-weight: 700; font-size: 0.95rem; }
+    .row-sub { color: var(--muted); font-size: 0.82rem; margin-top: 5px; line-height: 1.4; }
+
+    .stat-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .stat-chip {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 0.76rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .table-shell {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    thead th {
+      padding: 14px 14px;
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    tbody td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: 180ms ease;
+    }
+
+    tbody tr:hover,
+    tbody tr.active {
+      background: rgba(119,168,255,0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .badge.open { background: rgba(119,168,255,0.14); color: #c5d9ff; }
+    .badge.dispatch { background: rgba(102,225,199,0.13); color: #b8f8ea; }
+    .badge.sla { background: rgba(255,191,99,0.15); color: #ffdca9; }
+    .badge.blocked { background: rgba(255,110,132,0.15); color: #ffc3cd; }
+    .badge.closed { background: rgba(105,228,165,0.13); color: #c8ffdf; }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .detail-panel {
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .detail-head h3 { margin: 0; font-size: 1.18rem; }
+    .detail-head p { margin: 8px 0 0; color: var(--muted); line-height: 1.5; font-size: 0.84rem; }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kv {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .kv span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-2);
+      margin-bottom: 8px;
+    }
+
+    .kv strong { font-size: 0.95rem; }
+
+    .timeline { display: grid; gap: 14px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .timeline-track {
+      position: relative;
+      width: 18px;
+      min-height: 54px;
+    }
+
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: -8px;
+      width: 2px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .timeline-item:last-child .timeline-track::before { display: none; }
+
+    .timeline-dot {
+      position: absolute;
+      top: 6px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 3px solid rgba(10,17,30,0.9);
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(119,168,255,0.14);
+    }
+
+    .timeline-content {
+      padding: 4px 0 14px;
+    }
+
+    .timeline-content strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(240px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .kanban-col {
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 420px;
+      padding: 14px;
+    }
+
+    .kanban-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 4px 4px 0;
+    }
+
+    .kanban-head strong { font-size: 0.9rem; }
+
+    .kanban-card {
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      background: rgba(10,16,27,0.72);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+    }
+
+    .kanban-card h4 { margin: 0 0 8px; font-size: 0.94rem; }
+    .kanban-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .segmented button {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 180ms ease;
+    }
+
+    .segmented button.active,
+    .segmented button:hover {
+      color: var(--text);
+      border-color: rgba(119,168,255,0.22);
+      background: rgba(119,168,255,0.1);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .mini-card h4 {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .mini-stat {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .chart-card { height: 100%; }
+    .chart-shell {
+      height: 240px;
+      padding-top: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .skill-matrix {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 180px repeat(4, minmax(0,1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .skill-row > div {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.8rem;
+    }
+
+    .skill-row .skill-name {
+      font-weight: 700;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .heat-5 { background: rgba(105,228,165,0.16) !important; }
+    .heat-4 { background: rgba(102,225,199,0.12) !important; }
+    .heat-3 { background: rgba(119,168,255,0.1) !important; }
+    .heat-2 { background: rgba(255,191,99,0.1) !important; }
+    .heat-1 { background: rgba(255,110,132,0.1) !important; }
+
+    .status-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-card {
+      flex: 1 1 160px;
+      min-width: 140px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .contract-steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .step-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(119,168,255,0.95), rgba(181,136,255,0.95));
+      color: #07101d;
+    }
+
+    .step strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+    .step span { color: var(--muted); font-size: 0.8rem; }
+
+    .billing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .doc-list,
+    .invoice-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .doc-item,
+    .invoice-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .doc-item small,
+    .invoice-item small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .focus-banner {
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(119,168,255,0.16);
+      background: linear-gradient(90deg, rgba(119,168,255,0.15), rgba(102,225,199,0.09));
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .focus-banner strong { display: block; margin-bottom: 6px; }
+    .focus-banner p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .feature-card h4 { margin: 0 0 10px; font-size: 0.96rem; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(3,8,16,0.58);
+      backdrop-filter: blur(10px);
+      z-index: 15;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: min(780px, calc(100vw - 32px));
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(12,20,35,0.98), rgba(9,15,26,0.98));
+      box-shadow: 0 24px 80px rgba(0,0,0,0.42);
+    }
+
+    .modal-head {
+      padding: 22px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1.22rem; }
+    .modal-head p { margin: 8px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+
+    .modal-body {
+      padding: 20px 24px 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .field {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: var(--muted-2);
+    }
+
+    .field strong { color: var(--text); font-size: 0.94rem; }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .text-muted { color: var(--muted); }
+
+    @media (max-width: 1400px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .meta-grid { grid-template-columns: 1fr; }
+      .split, .hero, .billing-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 1080px) {
+      body { overflow: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; }
+      .sidebar { position: sticky; top: 0; z-index: 10; }
+      .content { overflow: visible; }
+      .kanban { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .search { min-width: 100%; }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid,
+      .feature-grid,
+      .field-grid,
+      .mini-grid,
+      .billing-grid,
+      .grid-4 { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+      .topbar { padding: 16px; }
+      .premium-intro { padding: 22px 20px; }
+      .panel-body, .detail-panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Fixlink Control Hub</h1>
+          <p>Managed service network for field operations</p>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Core operations</div>
+        <button class="nav-item active" data-view="dashboard"><span>Overview</span><span class="pill">Live</span></button>
+        <button class="nav-item" data-view="workorders"><span>Work Orders</span><span class="pill">128</span></button>
+        <button class="nav-item" data-view="dispatch"><span>Dispatch Center</span><span class="pill">SLA</span></button>
+        <button class="nav-item" data-view="network"><span>Technician Network</span><span class="pill">842</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Commercial & control</div>
+        <button class="nav-item" data-view="clients"><span>Clients & MSA</span><span class="pill">34</span></button>
+        <button class="nav-item" data-view="billing"><span>Billing & QA</span><span class="pill">12</span></button>
+        <button class="nav-item" data-view="analytics"><span>Analytics</span><span class="pill">KPI</span></button>
+      </div>
+
+      <div class="nav-meta">
+        Mockup uwzględnia model Fixlink: intake, triage, matching, dispatch, compliance, umowy ramowe, billing, payout, QA i analitykę operacyjną.
+      </div>
+
+      <div class="sidebar-footer">
+        <h3>Phase 1 operating scope</h3>
+        <p>Holandia i Niemcy po stronie popytu, CEE po stronie podaży. Priorytety: HVAC, elektryka, hydraulika, lekkie utrzymanie ruchu i wsparcie zdalne.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-wrap">
+          <h2 id="pageTitle">Overview</h2>
+          <p id="pageSubtitle">Premium mockup platformy operacyjnej dla zweryfikowanej sieci serwisantów i klientów enterprise.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search">⌘K • Search work orders, technicians, MSA, invoices</div>
+          <button class="btn subtle" id="openTriage">Open triage</button>
+          <button class="btn primary" id="createOrder">New work order</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="view active" id="dashboard">
+          <div class="hero">
+            <section class="panel premium-intro">
+              <div class="eyebrow">Managed service network • Premium operations cockpit</div>
+              <h1>Fixlink jako jedna platforma dla klientów, dispatchu, serwisantów i compliance.</h1>
+              <p>Interfejs łączy wymagane funkcjonalności: umowy ramowe, intake zgłoszeń, zdalny triage, dopasowanie technika, realizację onsite, eskalację ekspercką, kontrolę jakości, rozliczenia i payout. Całość jest zaprojektowana pod model kuratorowanej, zweryfikowanej sieci wykonawców.</p>
+              <div class="hero-actions">
+                <button class="btn primary" data-quicknav="dispatch">Zobacz dispatch</button>
+                <button class="btn" data-quicknav="clients">Zobacz MSA</button>
+                <button class="btn" data-quicknav="network">Zobacz compliance</button>
+              </div>
+              <div class="meta-grid">
+                <div class="meta-card"><strong>94.1%</strong><span>SLA within target w ostatnich 30 dniach dla aktywnych kontraktów premium.</span></div>
+                <div class="meta-card"><strong>82%</strong><span>First-time-fix dla zgłoszeń po triage z użyciem remote expert desk.</span></div>
+                <div class="meta-card"><strong>11 min</strong><span>Średni czas od intake do przypisania partnera w koszyku on-demand.</span></div>
+              </div>
+            </section>
+
+            <section class="panel chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Demand vs fulfilment</h3>
+                  <p>Skonsolidowany widok popytu, dopasowania i jakości dla aktywnych krajów.</p>
+                </div>
+                <span class="pill">30 days</span>
+              </div>
+              <div class="panel-body chart-shell">
+                <canvas id="overviewChart" width="640" height="240"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title"><span>Open work orders</span><span class="pill">Today</span></div>
+              <div class="kpi-value">128</div>
+              <div class="kpi-trend"><span class="positive">▲ 9.4%</span><span>vs previous week</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title"><span>Verified technicians</span><span class="pill">CEE + DACH</span></div>
+              <div class="kpi-value">842</div>
+              <div class="kpi-trend"><span class="positive">▲ 34 net new</span><span>this month</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title"><span>MSA coverage</span><span class="pill">34 clients</span></div>
+              <div class="kpi-value">€4.9M</div>
+              <div class="kpi-trend"><span class="warning">• 6 renewals</span><span>due in 45 days</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title"><span>Compliance risk</span><span class="pill">Expiring docs</span></div>
+              <div class="kpi-value">17</div>
+              <div class="kpi-trend"><span class="danger">▼ attention</span><span>4 high priority cases</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Operational command feed</h3>
+                  <p>Najważniejsze zdarzenia z intake, dispatchu, QA i compliance.</p>
+                </div>
+                <button class="btn">All alerts</button>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">WO</div><div><div class="row-title">WO-48219 • HVAC alarm • Utrecht</div><div class="row-sub">Triage zakończony. System rekomenduje partnera Delta Klima z dopasowaniem 96/100 i ETA 42 min.</div></div><div class="stat-stack"><span class="stat-chip">Critical</span><span class="stat-chip">FTF likely 88%</span></div></div>
+                <div class="list-row"><div class="avatar">QA</div><div><div class="row-title">Quality hold on invoice batch B-1108</div><div class="row-sub">Dwa zlecenia wymagają uzupełnienia dokumentacji zdjęciowej i podpisu klienta przed billingiem.</div></div><div class="stat-stack"><span class="stat-chip">Finance</span><span class="stat-chip">2 blockers</span></div></div>
+                <div class="list-row"><div class="avatar">MSA</div><div><div class="row-title">Renewal window opened for Nova Retail Group</div><div class="row-sub">Do odnowienia rate card dla elektryki i emergency surcharge w Niemczech.</div></div><div class="stat-stack"><span class="stat-chip">Commercial</span><span class="stat-chip">45 days</span></div></div>
+                <div class="list-row"><div class="avatar">CO</div><div><div class="row-title">Insurance expires for 4 contractor entities</div><div class="row-sub">Automatyczna blokada dispatchu uruchomi się za 7 dni, jeśli brak nowego COI.</div></div><div class="stat-stack"><span class="stat-chip">Compliance</span><span class="stat-chip">Action needed</span></div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Value architecture</h3>
+                  <p>Widok produktowy pokazujący najważniejsze funkcje platformy.</p>
+                </div>
+                <span class="pill">Core modules</span>
+              </div>
+              <div class="panel-body feature-grid">
+                <div class="feature-card"><h4>Intake & triage</h4><p>Przyjęcie zgłoszenia z portalu, API, maila lub call center. Walidacja danych, priorytetyzacja i zdalna kwalifikacja przed wyjazdem.</p></div>
+                <div class="feature-card"><h4>Matching engine</h4><p>Dopasowanie po lokalizacji, skillach, certyfikatach, marce urządzenia, SLA, stawce i historii jakości.</p></div>
+                <div class="feature-card"><h4>Managed dispatch</h4><p>Dispatch ręczny i półautomatyczny z pełnym śladem decyzji, ETA, escalations i fallback logic.</p></div>
+                <div class="feature-card"><h4>Client & MSA layer</h4><p>Umowy ramowe, rate cards, service catalogs, NTE, kraje obsługi, bulk onboarding lokalizacji i assetów.</p></div>
+                <div class="feature-card"><h4>Vendor compliance</h4><p>Weryfikacja tożsamości, kwalifikacji, ubezpieczeń, BHP, jakości i bieżące monitorowanie ważności dokumentów.</p></div>
+                <div class="feature-card"><h4>Billing & payout</h4><p>Skonsolidowane fakturowanie klienta, payout partnerów, quality holdback, reklamacje, CAPA i korekty.</p></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="view" id="workorders">
+          <div class="focus-banner">
+            <div>
+              <strong>Work Order Management</strong>
+              <p>Widok obejmuje intake, statusy, SLA, dokumentację, części, historię aktywności i zamknięcie zlecenia z kontrolą jakości.</p>
+            </div>
+            <button class="btn primary" id="openSelectedTriage">Run triage</button>
+          </div>
+
+          <div class="split">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Live work order queue</h3>
+                  <p>Zlecenia z aktywnymi filtrami na priorytet, kraj, klienta i status operacyjny.</p>
+                </div>
+                <div class="segmented">
+                  <button class="active">All</button>
+                  <button>Critical</button>
+                  <button>Germany</button>
+                  <button>HVAC</button>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="table-shell">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Client / location</th>
+                        <th>Category</th>
+                        <th>SLA</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="workorderTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel">
+              <div class="detail-panel" id="workorderDetail"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="view" id="dispatch">
+          <div class="focus-banner">
+            <div>
+              <strong>Dispatch Center</strong>
+              <p>Premium widok dla operacji on-demand: triage, scoring techników, fallback dispatch, remote expert desk i kontrola SLA.</p>
+            </div>
+            <button class="btn primary" id="openDispatchModal">Open smart dispatch</button>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Dispatch pipeline</h3>
+                  <p>Stan przepływu od intake do zamknięcia.</p>
+                </div>
+                <span class="pill">Real time</span>
+              </div>
+              <div class="panel-body">
+                <div class="kanban">
+                  <div class="kanban-col">
+                    <div class="kanban-head"><strong>New intake</strong><span class="pill">18</span></div>
+                    <div class="kanban-card"><h4>WO-48219 • HVAC</h4><p>Utrecht Retail Hub. Alarm na agregacie chłodniczym. Asset history available.</p><span class="badge open">New</span><div class="progress"><span style="width:22%"></span></div></div>
+                    <div class="kanban-card"><h4>WO-48213 • Electrical</h4><p>Hamburg DC. Zanik zasilania sekcji B. Requires certified electrician.</p><span class="badge open">Awaiting triage</span><div class="progress"><span style="width:18%"></span></div></div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-head"><strong>Triage</strong><span class="pill">9</span></div>
+                    <div class="kanban-card"><h4>WO-48211 • HVAC</h4><p>Zdalna diagnoza wskazuje wymianę czujnika i sprawdzenie zaworu rozprężnego.</p><span class="badge dispatch">Expert desk</span><div class="progress"><span style="width:56%"></span></div></div>
+                    <div class="kanban-card"><h4>WO-48208 • Plumbing</h4><p>Berlin office. Leak isolated. NTE approved. Ready for nearest contractor.</p><span class="badge dispatch">Ready to match</span><div class="progress"><span style="width:48%"></span></div></div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-head"><strong>Dispatch</strong><span class="pill">23</span></div>
+                    <div class="kanban-card"><h4>WO-48197 • Mechatronics</h4><p>Eindhoven line stop. 2 technicians invited, 1 accepted in 6 min.</p><span class="badge sla">ETA 39 min</span><div class="progress"><span style="width:74%"></span></div></div>
+                    <div class="kanban-card"><h4>WO-48190 • Electrical</h4><p>Priority fallback triggered. Secondary partner auto-invited after timeout.</p><span class="badge sla">Fallback</span><div class="progress"><span style="width:67%"></span></div></div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-head"><strong>Onsite / QA</strong><span class="pill">31</span></div>
+                    <div class="kanban-card"><h4>WO-48176 • Refrigeration</h4><p>Parts installed. Awaiting photo pack, signatures and QA validation.</p><span class="badge closed">Close pending</span><div class="progress"><span style="width:90%"></span></div></div>
+                    <div class="kanban-card"><h4>WO-48170 • HVAC PM</h4><p>Service completed within SLA. Invoice batch queued for Friday payout.</p><span class="badge closed">Completed</span><div class="progress"><span style="width:100%"></span></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Matching shortlist</h3>
+                  <p>Ranking rekomendowanych techników dla wybranego zgłoszenia WO-48219.</p>
+                </div>
+                <span class="pill">Smart score</span>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">96</div><div><div class="row-title">Delta Klima BV</div><div class="row-sub">Utrecht • HVAC / refrigeration • COI valid • 91% first-time-fix • ETA 42 min</div></div><div class="stat-stack"><span class="stat-chip">Score 96</span><span class="stat-chip">Rate €92/h</span></div></div>
+                <div class="list-row"><div class="avatar">91</div><div><div class="row-title">Kowalski Service Group</div><div class="row-sub">Cross-border PL team • German + English • Certified cooling systems • ETA 73 min</div></div><div class="stat-stack"><span class="stat-chip">Score 91</span><span class="stat-chip">Rate €84/h</span></div></div>
+                <div class="list-row"><div class="avatar">88</div><div><div class="row-title">Nordic Facilities Tech</div><div class="row-sub">Sub-region coverage OK, but lower OEM familiarity for this asset class.</div></div><div class="stat-stack"><span class="stat-chip">Score 88</span><span class="stat-chip">Rate €89/h</span></div></div>
+                <div class="mini-grid">
+                  <div class="mini-card"><h4>Triage recommendation</h4><div class="mini-stat">Parts-first</div><p>Expert desk wskazuje wysokie prawdopodobieństwo pojedynczej wizyty po wcześniejszym przygotowaniu części.</p></div>
+                  <div class="mini-card"><h4>Fallback logic</h4><div class="mini-stat">12 min</div><p>Po 12 minutach bez akceptacji uruchom auto-invite do kolejnego partnera z shortlisty premium.</p></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="view" id="network">
+          <div class="focus-banner">
+            <div>
+              <strong>Technician network & compliance</strong>
+              <p>Moduł dla rekrutacji, onboardingu, kwalifikacji, aktywacji i ciągłego monitoringu dokumentów serwisantów oraz firm serwisowych.</p>
+            </div>
+            <button class="btn primary">Invite partner</button>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Verification funnel</h3>
+                  <p>Widok etapów: formalny, ubezpieczeniowy, kompetencyjny, operacyjny i jakościowy.</p>
+                </div>
+                <span class="pill">842 profiles</span>
+              </div>
+              <div class="panel-body status-stack">
+                <div class="status-card"><div class="text-muted">Applied</div><strong>196</strong></div>
+                <div class="status-card"><div class="text-muted">Formal check</div><strong>151</strong></div>
+                <div class="status-card"><div class="text-muted">Insurance valid</div><strong>128</strong></div>
+                <div class="status-card"><div class="text-muted">Skill verified</div><strong>93</strong></div>
+                <div class="status-card"><div class="text-muted">Dispatch ready</div><strong>74</strong></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Compliance watchlist</h3>
+                  <p>Automatyczne reguły blokujące dispatch przy utracie zgodności.</p>
+                </div>
+                <button class="btn">Policy rules</button>
+              </div>
+              <div class="panel-body doc-list">
+                <div class="doc-item"><div><strong>COI renewal • Delta Klima BV</strong><small>Insurance expires in 7 days • Country: NL • Auto-block if not refreshed</small></div><span class="badge sla">High</span></div>
+                <div class="doc-item"><div><strong>Electrical license update • Tomas Novák</strong><small>Cross-border assignment to DE pending until document validation is complete</small></div><span class="badge blocked">Blocked</span></div>
+                <div class="doc-item"><div><strong>Safety induction missing • NorthVolt Systems</strong><small>Client-specific H&S package required for access to pharma site in Munich</small></div><span class="badge open">Action</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Skill matrix by trade</h3>
+                  <p>Gęstość sieci w specjalizacjach i krajach docelowych.</p>
+                </div>
+                <span class="pill">Capacity heatmap</span>
+              </div>
+              <div class="panel-body skill-matrix">
+                <div class="skill-row"><div class="skill-name">HVAC / cooling</div><div class="heat-5">NL</div><div class="heat-4">DE</div><div class="heat-5">PL</div><div class="heat-3">CZ/SK</div></div>
+                <div class="skill-row"><div class="skill-name">Electrical</div><div class="heat-4">NL</div><div class="heat-5">DE</div><div class="heat-5">PL</div><div class="heat-4">CZ/SK</div></div>
+                <div class="skill-row"><div class="skill-name">Plumbing</div><div class="heat-4">NL</div><div class="heat-4">DE</div><div class="heat-5">PL</div><div class="heat-3">CZ/SK</div></div>
+                <div class="skill-row"><div class="skill-name">Mechatronics</div><div class="heat-3">NL</div><div class="heat-4">DE</div><div class="heat-4">PL</div><div class="heat-2">CZ/SK</div></div>
+                <div class="skill-row"><div class="skill-name">Remote diagnostics</div><div class="heat-4">NL</div><div class="heat-4">DE</div><div class="heat-4">PL</div><div class="heat-2">CZ/SK</div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Top partners</h3>
+                  <p>Ranking łączący jakość, terminowość, first-time-fix i aktualność dokumentów.</p>
+                </div>
+                <span class="pill">Quality weighted</span>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">A+</div><div><div class="row-title">Delta Klima BV</div><div class="row-sub">HVAC • NL coverage • 97% documentation completeness • 4.8/5 QA</div></div><div class="stat-stack"><span class="stat-chip">SLA 96%</span><span class="stat-chip">FTF 91%</span></div></div>
+                <div class="list-row"><div class="avatar">A</div><div><div class="row-title">Kowalski Service Group</div><div class="row-sub">Electrical / refrigeration • DE cross-border • bilingual crew • 0 critical incidents</div></div><div class="stat-stack"><span class="stat-chip">SLA 93%</span><span class="stat-chip">FTF 86%</span></div></div>
+                <div class="list-row"><div class="avatar">A-</div><div><div class="row-title">Nordic Facilities Tech</div><div class="row-sub">Facilities and reactive maintenance • strong multi-site coverage • QA training scheduled</div></div><div class="stat-stack"><span class="stat-chip">SLA 92%</span><span class="stat-chip">FTF 83%</span></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="view" id="clients">
+          <div class="focus-banner">
+            <div>
+              <strong>Clients, MSA & onboarding</strong>
+              <p>Widok dla sprzedaży i operacji: umowy ramowe, stawki, service catalog, kraje obsługi, onboarding lokalizacji i integracje klienta.</p>
+            </div>
+            <button class="btn primary">New MSA</button>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Active client portfolio</h3>
+                  <p>Najważniejsze konta z umową ramową i wskaźnikami operacyjnymi.</p>
+                </div>
+                <span class="pill">Enterprise + mid-market</span>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">NR</div><div><div class="row-title">Nova Retail Group</div><div class="row-sub">DE + NL • 184 sites • HVAC, electrical, plumbing • emergency SLA 4h</div></div><div class="stat-stack"><span class="stat-chip">€1.2M ARR</span><span class="stat-chip">MSA active</span></div></div>
+                <div class="list-row"><div class="avatar">AB</div><div><div class="row-title">Aster Build Services</div><div class="row-sub">DE • 61 assets • electrical + building systems • triage desk enabled</div></div><div class="stat-stack"><span class="stat-chip">€640k ARR</span><span class="stat-chip">Renewal 29d</span></div></div>
+                <div class="list-row"><div class="avatar">CP</div><div><div class="row-title">ColdPoint Logistics</div><div class="row-sub">NL + DE • refrigeration fleet • predictive maintenance pilot</div></div><div class="stat-stack"><span class="stat-chip">€820k ARR</span><span class="stat-chip">Pilot to scale</span></div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>MSA workflow</h3>
+                  <p>Proces zawarcia umowy ramowej od kwalifikacji klienta do go-live.</p>
+                </div>
+                <span class="pill">Workflow</span>
+              </div>
+              <div class="panel-body contract-steps">
+                <div class="step"><div class="step-index">1</div><div><strong>Commercial qualification</strong><span>Use case, scope, geografie, wolumen zgłoszeń, wymagania SLA i integracji.</span></div><span class="pill">Done</span></div>
+                <div class="step"><div class="step-index">2</div><div><strong>Service design & rate card</strong><span>Service catalog, NTE, emergency surcharge, kraje i dozwolone specjalizacje.</span></div><span class="pill">Done</span></div>
+                <div class="step"><div class="step-index">3</div><div><strong>Legal & compliance pack</strong><span>MSA, DPA, liability, insurance, H&S, invoicing rules i procurement terms.</span></div><span class="pill">In review</span></div>
+                <div class="step"><div class="step-index">4</div><div><strong>Operational onboarding</strong><span>Lokalizacje, assety, kontakty, approverzy, playbook eskalacji i triage paths.</span></div><span class="pill">Next</span></div>
+                <div class="step"><div class="step-index">5</div><div><strong>Integration & go-live</strong><span>API, adresy mailowe intake, role, dashboardy i test scenariuszy awaryjnych.</span></div><span class="pill">Pending</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Rate card framework</h3>
+                  <p>Pre-agreed pricing, NTE i kontraktowe zasady rozliczeń.</p>
+                </div>
+                <span class="pill">Sample</span>
+              </div>
+              <div class="panel-body">
+                <div class="table-shell">
+                  <table>
+                    <thead><tr><th>Trade</th><th>Standard</th><th>Emergency</th><th>NTE</th><th>Out-of-hours</th></tr></thead>
+                    <tbody>
+                      <tr><td>HVAC</td><td>€92/h</td><td>€128/h</td><td>€650</td><td>+25%</td></tr>
+                      <tr><td>Electrical</td><td>€88/h</td><td>€122/h</td><td>€540</td><td>+25%</td></tr>
+                      <tr><td>Plumbing</td><td>€79/h</td><td>€109/h</td><td>€480</td><td>+20%</td></tr>
+                      <tr><td>Remote expert</td><td>€55/30 min</td><td>€70/30 min</td><td>n/a</td><td>+15%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Client onboarding deliverables</h3>
+                  <p>Artefakty potrzebne, by klient był gotowy operacyjnie.</p>
+                </div>
+                <span class="pill">Go-live checklist</span>
+              </div>
+              <div class="panel-body doc-list">
+                <div class="doc-item"><div><strong>Service catalog + SLA pack</strong><small>Kategorie usług, response windows, escalation matrix, excluded scope.</small></div><span class="badge closed">Ready</span></div>
+                <div class="doc-item"><div><strong>Location & asset import</strong><small>Site master data, asset IDs, OEM, model, warranty flags, access windows.</small></div><span class="badge sla">In progress</span></div>
+                <div class="doc-item"><div><strong>Approvals & finance setup</strong><small>PO rules, approvers, invoice cadence, tax setup, payout references.</small></div><span class="badge open">Pending</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="view" id="billing">
+          <div class="focus-banner">
+            <div>
+              <strong>Billing, payout, QA & CAPA</strong>
+              <p>Warstwa finansowo-jakościowa: invoice batching, payout partnerów, reklamacje, quality holds, corrective actions i evidence completeness.</p>
+            </div>
+            <button class="btn primary">Release batch</button>
+          </div>
+
+          <div class="billing-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Invoice batches</h3>
+                  <p>Skonsolidowane fakturowanie klienta po przejściu QA gate.</p>
+                </div>
+                <span class="pill">Week 16</span>
+              </div>
+              <div class="panel-body invoice-list">
+                <div class="invoice-item"><div><strong>B-1108 • Nova Retail Group</strong><small>42 work orders • €68,420 gross • 2 jobs on hold due to missing photo evidence</small></div><span class="badge sla">Review</span></div>
+                <div class="invoice-item"><div><strong>B-1107 • ColdPoint Logistics</strong><small>18 work orders • €24,180 gross • ready for export to ERP</small></div><span class="badge closed">Approved</span></div>
+                <div class="invoice-item"><div><strong>B-1106 • Aster Build Services</strong><small>11 work orders • €16,940 gross • dispute on labor overrun above NTE</small></div><span class="badge blocked">Dispute</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Payout queue</h3>
+                  <p>Rozliczenia partnerów po potrąceniu holdbacków i korekt.</p>
+                </div>
+                <span class="pill">Friday run</span>
+              </div>
+              <div class="panel-body invoice-list">
+                <div class="invoice-item"><div><strong>Delta Klima BV</strong><small>7 approved jobs • €12,440 • payout ETA 1 day</small></div><span class="badge closed">Ready</span></div>
+                <div class="invoice-item"><div><strong>Kowalski Service Group</strong><small>4 jobs • one CAPA follow-up required before full release</small></div><span class="badge sla">Partial</span></div>
+                <div class="invoice-item"><div><strong>Nordic Facilities Tech</strong><small>3 jobs • invoice awaiting corrected timesheet and signature</small></div><span class="badge open">Pending</span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>QA gate</h3>
+                  <p>Kontrola jakości przed zamknięciem zlecenia i billingiem.</p>
+                </div>
+                <span class="pill">Checklist</span>
+              </div>
+              <div class="panel-body contract-steps">
+                <div class="step"><div class="step-index">✓</div><div><strong>Service report complete</strong><span>Opis prac, root cause, użyte części, czas pracy i podpis klienta.</span></div><span class="pill">Mandatory</span></div>
+                <div class="step"><div class="step-index">✓</div><div><strong>Photo evidence</strong><span>Zdjęcia before/after dla kategorii wymagających udokumentowania naprawy.</span></div><span class="pill">Mandatory</span></div>
+                <div class="step"><div class="step-index">✓</div><div><strong>NTE / approval check</strong><span>Walidacja przekroczenia kosztu oraz obecności zgody klienta, jeśli wymagana.</span></div><span class="pill">Mandatory</span></div>
+                <div class="step"><div class="step-index">✓</div><div><strong>Compliance snapshot</strong><span>Archiwizacja stanu uprawnień i ubezpieczeń wykonawcy na moment realizacji.</span></div><span class="pill">Audit</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Complaints & CAPA</h3>
+                  <p>Reklamacje, spory odpowiedzialności i działania korygujące.</p>
+                </div>
+                <span class="pill">3 open</span>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">C1</div><div><div class="row-title">Repeat failure after 48h</div><div class="row-sub">Client claims incomplete root-cause fix. CAPA requested, no payout release until review.</div></div><div class="stat-stack"><span class="stat-chip">HVAC</span><span class="stat-chip">High</span></div></div>
+                <div class="list-row"><div class="avatar">C2</div><div><div class="row-title">NTE exceeded without approval</div><div class="row-sub">Labor overrun on WO-48092. Finance and account manager reviewing contract clause.</div></div><div class="stat-stack"><span class="stat-chip">Billing</span><span class="stat-chip">Medium</span></div></div>
+                <div class="list-row"><div class="avatar">C3</div><div><div class="row-title">Incomplete documentation package</div><div class="row-sub">Missing photo evidence and unsigned checklist for regulated client site.</div></div><div class="stat-stack"><span class="stat-chip">QA</span><span class="stat-chip">Open</span></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="view" id="analytics">
+          <div class="focus-banner">
+            <div>
+              <strong>Analytics & executive reporting</strong>
+              <p>Panel strategiczny pokazujący rentowność, jakość, gęstość sieci, wykorzystanie expert desk oraz KPI klientów i partnerów.</p>
+            </div>
+            <button class="btn primary">Export board pack</button>
+          </div>
+
+          <div class="grid-3">
+            <section class="panel chart-card">
+              <div class="panel-header">
+                <div><h3>SLA compliance</h3><p>Trend response-time i on-site arrival.</p></div>
+                <span class="pill">12 weeks</span>
+              </div>
+              <div class="panel-body chart-shell"><canvas id="slaChart" width="620" height="240"></canvas></div>
+            </section>
+            <section class="panel chart-card">
+              <div class="panel-header">
+                <div><h3>Fill rate by trade</h3><p>Skuteczność dopasowania wykonawcy per specjalizacja.</p></div>
+                <span class="pill">This quarter</span>
+              </div>
+              <div class="panel-body chart-shell"><canvas id="fillChart" width="620" height="240"></canvas></div>
+            </section>
+            <section class="panel chart-card">
+              <div class="panel-header">
+                <div><h3>Revenue mix</h3><p>Abonament, dispatch fee, managed margin i expert desk.</p></div>
+                <span class="pill">MTD</span>
+              </div>
+              <div class="panel-body chart-shell"><canvas id="revenueChart" width="620" height="240"></canvas></div>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Strategic KPI board</h3>
+                  <p>Wskaźniki wymagane do prowadzenia Fixlink jako managed service platform.</p>
+                </div>
+                <span class="pill">Board level</span>
+              </div>
+              <div class="panel-body feature-grid">
+                <div class="feature-card"><h4>Fill rate</h4><p><strong>91%</strong><br>Odsetek zgłoszeń skutecznie pokrytych wykonawcą w SLA oknie.</p></div>
+                <div class="feature-card"><h4>First-time-fix</h4><p><strong>82%</strong><br>Najważniejsza miara jakości i efektywności triage + matching.</p></div>
+                <div class="feature-card"><h4>Documentation completeness</h4><p><strong>96%</strong><br>Warunek skali billingowej i audit trail dla klientów enterprise.</p></div>
+                <div class="feature-card"><h4>Active verified supply</h4><p><strong>74 new ready</strong><br>Nowo aktywowani partnerzy gotowi do dispatchu w bieżącym miesiącu.</p></div>
+                <div class="feature-card"><h4>Gross margin</h4><p><strong>27%</strong><br>Połączenie abonamentu, fee i marży managed service.</p></div>
+                <div class="feature-card"><h4>Complaint rate</h4><p><strong>1.8%</strong><br>Udział zleceń z reklamacją lub CAPA względem zamkniętych prac.</p></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Country & client insights</h3>
+                  <p>Widok segmentacyjny dla sprzedaży i planowania podaży.</p>
+                </div>
+                <span class="pill">CEE to DACH</span>
+              </div>
+              <div class="panel-body list">
+                <div class="list-row"><div class="avatar">NL</div><div><div class="row-title">Holandia</div><div class="row-sub">Najsilniejszy popyt on-demand, najlepsza gęstość zgłoszeń HVAC i chłodnictwo.</div></div><div class="stat-stack"><span class="stat-chip">Fill 94%</span><span class="stat-chip">Margin 29%</span></div></div>
+                <div class="list-row"><div class="avatar">DE</div><div><div class="row-title">Niemcy</div><div class="row-sub">Największy rynek wolumenowy. Wąskie gardło: elektryka i wymagania dokumentowe klientów enterprise.</div></div><div class="stat-stack"><span class="stat-chip">Fill 89%</span><span class="stat-chip">Margin 26%</span></div></div>
+                <div class="list-row"><div class="avatar">CEE</div><div><div class="row-title">Polska / Czechy / Słowacja</div><div class="row-sub">Kluczowa baza podaży i cross-border crews, rośnie znaczenie bilingual expert desk.</div></div><div class="stat-stack"><span class="stat-chip">Supply +18%</span><span class="stat-chip">Quality stable</span></div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">New work order</h3>
+          <p id="modalSubtitle">Podgląd premium workflow z intake, triage i dispatch. Mockup pokazuje potrzebne pola i decyzje operacyjne.</p>
+        </div>
+        <button class="btn" id="closeModal">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const pageMeta = {
+      dashboard: {
+        title: 'Overview',
+        subtitle: 'Premium mockup platformy operacyjnej dla zweryfikowanej sieci serwisantów i klientów enterprise.'
+      },
+      workorders: {
+        title: 'Work Orders',
+        subtitle: 'Operacyjny widok zgłoszeń z detalem SLA, timeline, triage, dispatch i QA gate.'
+      },
+      dispatch: {
+        title: 'Dispatch Center',
+        subtitle: 'Półautomatyczny dispatch dla modelu on-demand z fallback logic i smart scoringiem wykonawców.'
+      },
+      network: {
+        title: 'Technician Network',
+        subtitle: 'Rekrutacja, weryfikacja, aktywacja i ciągłe utrzymanie zgodności serwisantów oraz partnerów.'
+      },
+      clients: {
+        title: 'Clients & MSA',
+        subtitle: 'Warstwa komercyjna i kontraktowa: umowy ramowe, rate cards, onboarding klienta i go-live.'
+      },
+      billing: {
+        title: 'Billing & QA',
+        subtitle: 'Kontrola finansowa i jakościowa: invoice batching, payout, reklamacje i CAPA.'
+      },
+      analytics: {
+        title: 'Analytics',
+        subtitle: 'Kokpit KPI dla skali operacyjnej, podaży, marży, jakości i gęstości sieci.'
+      }
+    };
+
+    const workOrders = [
+      {
+        id: 'WO-48219', client: 'Nova Retail Group', location: 'Utrecht, NL', category: 'HVAC / refrigeration', sla: 'Response 30 min • Onsite 4h', status: 'Critical intake', badge: 'sla',
+        summary: 'Alarm na agregacie chłodniczym w obiekcie multi-site retail. Aktywo posiada historię awarii zaworu i dwóch poprzednich interwencji.',
+        priority: 'Critical', asset: 'Carrier XRV-450 / Asset NL-RT-18', triage: 'Remote desk suggests parts-first visit and OEM-compatible sensor pack.',
+        assignee: 'Pending final dispatch', eta: 'Predicted onsite 42 min', rate: '€92/h + emergency surcharge',
+        timeline: [
+          ['08:41', 'Intake accepted', 'Portal klienta przesłał zgłoszenie z kodem alarmowym i zdjęciem panelu sterowania.'],
+          ['08:45', 'Triage started', 'Remote expert potwierdził priorytet i zasugerował przygotowanie części przed wyjazdem.'],
+          ['08:51', 'Shortlist generated', 'System wygenerował 3 partnerów z dopasowaniem > 88/100 i aktywnym COI.'],
+          ['08:53', 'Awaiting approval', 'Dispatch manager wybiera tryb smart dispatch z fallback po 12 minutach.']
+        ]
+      },
+      {
+        id: 'WO-48213', client: 'Aster Build Services', location: 'Hamburg, DE', category: 'Electrical', sla: 'Response 15 min • Onsite 2h', status: 'Awaiting triage', badge: 'open',
+        summary: 'Zanik zasilania sekcji B. Obiekt posiada ograniczone okno dostępu i wymaga certyfikowanego elektryka z DE compliance pack.',
+        priority: 'High', asset: 'Panel LV-8 / Asset DE-EL-09', triage: 'Initial call suggests partial shutdown and safe access confirmed.',
+        assignee: 'Remote desk', eta: 'ETA pending', rate: '€88/h + after-hours uplift',
+        timeline: [
+          ['09:02', 'Phone intake', 'Call center przyjął zgłoszenie i potwierdził brak zagrożenia pożarowego.'],
+          ['09:04', 'Data validation', 'System sprawdził aktywne MSA, PO rules i krajowe wymagania dostępu.'],
+          ['09:08', 'Queued for triage', 'Remote electrician w kolejce do kwalifikacji technicznej.']
+        ]
+      },
+      {
+        id: 'WO-48197', client: 'ColdPoint Logistics', location: 'Eindhoven, NL', category: 'Mechatronics', sla: 'Response 30 min • Onsite 3h', status: 'Dispatched', badge: 'dispatch',
+        summary: 'Zatrzymanie lekkiej linii intralogistycznej. Potrzebny technik z doświadczeniem w falownikach i safety reset.',
+        priority: 'High', asset: 'Conveyor Cell 7 / Asset NL-MT-33', triage: 'Reset procedure failed remotely. Onsite visit approved.',
+        assignee: 'Kowalski Service Group', eta: 'ETA 39 min', rate: '€96/h',
+        timeline: [
+          ['07:55', 'Intake accepted', 'API intake z systemu klienta.'],
+          ['08:01', 'Remote triage', 'Wykonano checklistę restartową bez efektu.'],
+          ['08:07', 'Partner accepted', 'Crew bilingual accepted dispatch in 6 minutes.'],
+          ['08:12', 'On route', 'Technik w drodze. ETA synchronizowane co 5 minut.']
+        ]
+      },
+      {
+        id: 'WO-48176', client: 'Nova Retail Group', location: 'Rotterdam, NL', category: 'Refrigeration', sla: 'Response 30 min • Onsite 4h', status: 'QA close', badge: 'closed',
+        summary: 'Naprawa układu chłodzenia zakończona. Trwa walidacja zdjęć, części i podpisu klienta przed zamknięciem.',
+        priority: 'Medium', asset: 'Copeland Unit / Asset NL-RF-05', triage: 'n/a',
+        assignee: 'Delta Klima BV', eta: 'Completed', rate: '€90/h',
+        timeline: [
+          ['Yesterday 14:12', 'Onsite repair', 'Wymieniono czujnik temperatury i wykonano test obciążeniowy.'],
+          ['Yesterday 15:44', 'Service report uploaded', 'Raport technika przesłany z telefonu.'],
+          ['Today 08:11', 'QA review', 'Weryfikacja dokumentacji i zgodności kosztowej przed billingiem.']
+        ]
+      }
+    ];
+
+    const workorderTable = document.getElementById('workorderTable');
+    const workorderDetail = document.getElementById('workorderDetail');
+    let activeWorkorder = workOrders[0];
+
+    function renderWorkorders() {
+      workorderTable.innerHTML = workOrders.map((wo, index) => `
+        <tr class="${index === 0 ? 'active' : ''}" data-id="${wo.id}">
+          <td><strong>${wo.id}</strong></td>
+          <td>${wo.client}<br><span class="text-muted">${wo.location}</span></td>
+          <td>${wo.category}</td>
+          <td>${wo.sla}</td>
+          <td><span class="badge ${wo.badge}">${wo.status}</span></td>
+        </tr>
+      `).join('');
+
+      workorderTable.querySelectorAll('tr').forEach(row => {
+        row.addEventListener('click', () => {
+          activeWorkorder = workOrders.find(wo => wo.id === row.dataset.id);
+          workorderTable.querySelectorAll('tr').forEach(r => r.classList.remove('active'));
+          row.classList.add('active');
+          renderWorkorderDetail();
+        });
+      });
+
+      renderWorkorderDetail();
+    }
+
+    function renderWorkorderDetail() {
+      workorderDetail.innerHTML = `
+        <div class="detail-head">
+          <div>
+            <h3>${activeWorkorder.id}</h3>
+            <p>${activeWorkorder.summary}</p>
+          </div>
+          <span class="badge ${activeWorkorder.badge}">${activeWorkorder.status}</span>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><span>Client</span><strong>${activeWorkorder.client}</strong></div>
+          <div class="kv"><span>Location</span><strong>${activeWorkorder.location}</strong></div>
+          <div class="kv"><span>Asset</span><strong>${activeWorkorder.asset}</strong></div>
+          <div class="kv"><span>Priority</span><strong>${activeWorkorder.priority}</strong></div>
+          <div class="kv"><span>Triage</span><strong>${activeWorkorder.triage}</strong></div>
+          <div class="kv"><span>Financial</span><strong>${activeWorkorder.rate}</strong></div>
+          <div class="kv"><span>Assigned / stage</span><strong>${activeWorkorder.assignee}</strong></div>
+          <div class="kv"><span>ETA</span><strong>${activeWorkorder.eta}</strong></div>
+        </div>
+        <div>
+          <div class="panel-header" style="padding:0 0 10px;"><div><h3>Timeline</h3></div></div>
+          <div class="timeline">
+            ${activeWorkorder.timeline.map(item => `
+              <div class="timeline-item">
+                <div class="timeline-track"><div class="timeline-dot"></div></div>
+                <div class="timeline-content"><strong>${item[0]} • ${item[1]}</strong><p>${item[2]}</p></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === id));
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+      document.getElementById('pageTitle').textContent = pageMeta[id].title;
+      document.getElementById('pageSubtitle').textContent = pageMeta[id].subtitle;
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => switchView(item.dataset.view));
+    });
+
+    document.querySelectorAll('[data-quicknav]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.quicknav));
+    });
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(type) {
+      if (type === 'triage') {
+        modalTitle.textContent = 'Remote triage & expert desk';
+        modalSubtitle.textContent = 'Scenariusz dla zgłoszeń wymagających zdalnej kwalifikacji przed dispatch. Mockup pokazuje minimalny zestaw danych i decyzji.';
+        modalBody.innerHTML = `
+          <div class="field-grid">
+            <div class="field"><label>Work order</label><strong>WO-48219 • HVAC • Utrecht</strong></div>
+            <div class="field"><label>Client SLA</label><strong>Response 30 min • Onsite 4h</strong></div>
+            <div class="field"><label>Symptom</label><strong>High temp alarm / cooling loss / unit still powered</strong></div>
+            <div class="field"><label>Remote expert</label><strong>Assigned • Marta K. • bilingual desk</strong></div>
+            <div class="field"><label>Evidence</label><strong>Photos, alarm code, asset history, last parts replaced</strong></div>
+            <div class="field"><label>Outcome</label><strong>Parts-first onsite visit recommended</strong></div>
+          </div>
+          <div class="contract-steps">
+            <div class="step"><div class="step-index">1</div><div><strong>Validate scope</strong><span>Czy zdarzenie mieści się w MSA, czy wymaga akceptacji dodatkowej pracy lub specjalnego dostępu.</span></div><span class="pill">Rule check</span></div>
+            <div class="step"><div class="step-index">2</div><div><strong>Technical diagnosis</strong><span>Checklisty, historia aktywa, zdalny wywiad, ewentualne instrukcje pierwszej linii.</span></div><span class="pill">Expert</span></div>
+            <div class="step"><div class="step-index">3</div><div><strong>Dispatch recommendation</strong><span>Dobór trade, skill level, potrzebnych części, NTE i priorytetu fallback.</span></div><span class="pill">Action</span></div>
+          </div>
+          <div class="footer-actions"><span class="text-muted">Triage skraca liczbę błędnych wyjazdów i zwiększa first-time-fix.</span><button class="btn primary" onclick="closeModal()">Approve dispatch</button></div>
+        `;
+      } else if (type === 'dispatch') {
+        modalTitle.textContent = 'Smart dispatch workflow';
+        modalSubtitle.textContent = 'Półautomatyczny dispatch dla modelu on-demand z uwzględnieniem score, compliance, rate card i fallback logic.';
+        modalBody.innerHTML = `
+          <div class="field-grid">
+            <div class="field"><label>Trade</label><strong>HVAC / refrigeration</strong></div>
+            <div class="field"><label>Site region</label><strong>Utrecht, Netherlands</strong></div>
+            <div class="field"><label>Required checks</label><strong>COI valid, refrigeration certification, NL access ready</strong></div>
+            <div class="field"><label>Financial guardrails</label><strong>€650 NTE • emergency surcharge allowed</strong></div>
+          </div>
+          <div class="contract-steps">
+            <div class="step"><div class="step-index">1</div><div><strong>Primary shortlist</strong><span>3 partnerów > 88/100, wszyscy z aktywnym COI i wymaganymi skillami.</span></div><span class="pill">Auto</span></div>
+            <div class="step"><div class="step-index">2</div><div><strong>Invite + timeout</strong><span>Auto-invite pierwszego partnera, timeout 12 minut przed kolejną próbą.</span></div><span class="pill">Auto</span></div>
+            <div class="step"><div class="step-index">3</div><div><strong>Fallback & escalation</strong><span>Przy braku akceptacji uruchom partnera nr 2 i wyślij alert do dispatch managera.</span></div><span class="pill">Auto + manual</span></div>
+            <div class="step"><div class="step-index">4</div><div><strong>Lock assignment</strong><span>Po akceptacji blokada slotu, synchronizacja ETA i otwarcie check-in flow.</span></div><span class="pill">Confirmed</span></div>
+          </div>
+          <div class="footer-actions"><span class="text-muted">Dispatch logic powinna być audytowalna i zgodna z warunkami klienta.</span><button class="btn primary" onclick="closeModal()">Send invitations</button></div>
+        `;
+      } else {
+        modalTitle.textContent = 'Create new work order';
+        modalSubtitle.textContent = 'Minimalny formularz intake dla klienta lub operatora. Wszystkie pola są zgodne z modelem Fixlink.';
+        modalBody.innerHTML = `
+          <div class="field-grid">
+            <div class="field"><label>Client account</label><strong>Nova Retail Group</strong></div>
+            <div class="field"><label>Site / location</label><strong>Utrecht Retail Hub • Site ID NL-44</strong></div>
+            <div class="field"><label>Asset</label><strong>Carrier XRV-450 • Asset NL-RT-18</strong></div>
+            <div class="field"><label>Category</label><strong>HVAC / refrigeration</strong></div>
+            <div class="field"><label>Priority</label><strong>Critical</strong></div>
+            <div class="field"><label>Requested window</label><strong>Immediate / emergency</strong></div>
+            <div class="field"><label>Access notes</label><strong>Security gate + cold room key at manager desk</strong></div>
+            <div class="field"><label>Symptoms</label><strong>High temperature alarm, compressor cycling, product risk</strong></div>
+          </div>
+          <div class="contract-steps">
+            <div class="step"><div class="step-index">1</div><div><strong>MSA rules check</strong><span>SLA, dozwolone usługi, NTE i billing rules pobrane automatycznie z umowy ramowej.</span></div><span class="pill">Auto</span></div>
+            <div class="step"><div class="step-index">2</div><div><strong>Triage path</strong><span>Zgłoszenie klasy Critical trafia do remote expert desk przed wysłaniem technika.</span></div><span class="pill">Policy</span></div>
+            <div class="step"><div class="step-index">3</div><div><strong>Dispatch ready</strong><span>Po walidacji danych i priorytetu system generuje shortlistę partnerów.</span></div><span class="pill">Next</span></div>
+          </div>
+          <div class="footer-actions"><span class="text-muted">Formularz intake powinien wspierać portal, call center, mail parser i API.</span><button class="btn primary" onclick="closeModal()">Create ticket</button></div>
+        `;
+      }
+
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    window.closeModal = closeModal;
+
+    document.getElementById('createOrder').addEventListener('click', () => openModal('create'));
+    document.getElementById('openTriage').addEventListener('click', () => openModal('triage'));
+    document.getElementById('openSelectedTriage').addEventListener('click', () => openModal('triage'));
+    document.getElementById('openDispatchModal').addEventListener('click', () => openModal('dispatch'));
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    function chartContext(id) {
+      const canvas = document.getElementById(id);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width || canvas.width;
+      const height = rect.height || canvas.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { ctx, width, height };
+    }
+
+    function drawLineChart(id, series, labels) {
+      const { ctx, width, height } = chartContext(id);
+      ctx.clearRect(0, 0, width, height);
+      const pad = { top: 18, right: 18, bottom: 32, left: 34 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const max = Math.max(...series.flat()) * 1.1;
+      const min = 0;
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+      }
+
+      labels.forEach((label, i) => {
+        const x = pad.left + (chartW / (labels.length - 1)) * i;
+        ctx.fillStyle = 'rgba(159,176,204,0.8)';
+        ctx.font = '12px Inter, system-ui, sans-serif';
+        ctx.fillText(label, x - 12, height - 10);
+      });
+
+      const gradients = [
+        ['rgba(119,168,255,1)', 'rgba(119,168,255,0.05)'],
+        ['rgba(102,225,199,1)', 'rgba(102,225,199,0.05)']
+      ];
+
+      series.forEach((data, seriesIndex) => {
+        const grad = ctx.createLinearGradient(0, pad.top, 0, height - pad.bottom);
+        grad.addColorStop(0, gradients[seriesIndex][0]);
+        grad.addColorStop(1, gradients[seriesIndex][1]);
+
+        ctx.beginPath();
+        data.forEach((value, i) => {
+          const x = pad.left + (chartW / (data.length - 1)) * i;
+          const y = pad.top + chartH - ((value - min) / (max - min)) * chartH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = gradients[seriesIndex][0];
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        data.forEach((value, i) => {
+          const x = pad.left + (chartW / (data.length - 1)) * i;
+          const y = pad.top + chartH - ((value - min) / (max - min)) * chartH;
+          ctx.fillStyle = gradients[seriesIndex][0];
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+    }
+
+    function drawBarChart(id, data, labels, colors) {
+      const { ctx, width, height } = chartContext(id);
+      ctx.clearRect(0, 0, width, height);
+      const pad = { top: 18, right: 18, bottom: 34, left: 34 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const max = Math.max(...data) * 1.15;
+      const barW = chartW / data.length * 0.56;
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+      }
+
+      data.forEach((value, i) => {
+        const x = pad.left + (chartW / data.length) * i + (chartW / data.length - barW) / 2;
+        const h = (value / max) * chartH;
+        const y = pad.top + chartH - h;
+        const grad = ctx.createLinearGradient(0, y, 0, y + h);
+        grad.addColorStop(0, colors[i % colors.length][0]);
+        grad.addColorStop(1, colors[i % colors.length][1]);
+        ctx.fillStyle = grad;
+        roundRect(ctx, x, y, barW, h, 12, true, false);
+        ctx.fillStyle = 'rgba(236,242,255,0.95)';
+        ctx.font = '12px Inter, system-ui, sans-serif';
+        ctx.fillText(value + '%', x + 8, y - 8);
+        ctx.fillStyle = 'rgba(159,176,204,0.8)';
+        ctx.fillText(labels[i], x + 2, height - 10);
+      });
+    }
+
+    function drawDonut(id, segments, colors) {
+      const { ctx, width, height } = chartContext(id);
+      ctx.clearRect(0, 0, width, height);
+      const total = segments.reduce((sum, item) => sum + item.value, 0);
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(width, height) * 0.28;
+      const lineWidth = 28;
+      let start = -Math.PI / 2;
+
+      segments.forEach((segment, i) => {
+        const angle = (segment.value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, start, start + angle);
+        ctx.strokeStyle = colors[i % colors.length];
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        start += angle + 0.03;
+      });
+
+      ctx.fillStyle = 'rgba(236,242,255,0.96)';
+      ctx.font = '700 28px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('€490k', cx, cy + 8);
+      ctx.fillStyle = 'rgba(159,176,204,0.85)';
+      ctx.font = '12px Inter, system-ui, sans-serif';
+      ctx.fillText('MTD revenue mix', cx, cy + 30);
+
+      let legendY = height - 60;
+      segments.forEach((segment, i) => {
+        ctx.fillStyle = colors[i % colors.length];
+        roundRect(ctx, 26, legendY - 10, 12, 12, 4, true, false);
+        ctx.fillStyle = 'rgba(236,242,255,0.96)';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${segment.label} • ${segment.value}%`, 46, legendY);
+        legendY += 18;
+      });
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      if (typeof radius === 'number') {
+        radius = { tl: radius, tr: radius, br: radius, bl: radius };
+      }
+      ctx.beginPath();
+      ctx.moveTo(x + radius.tl, y);
+      ctx.lineTo(x + width - radius.tr, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius.tr);
+      ctx.lineTo(x + width, y + height - radius.br);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius.br, y + height);
+      ctx.lineTo(x + radius.bl, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius.bl);
+      ctx.lineTo(x, y + radius.tl);
+      ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function renderCharts() {
+      drawLineChart('overviewChart', [[62, 74, 79, 91, 88, 96, 104], [52, 68, 70, 82, 84, 90, 98]], ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+      drawLineChart('slaChart', [[88, 89, 90, 91, 92, 94, 95, 93, 94, 95, 96, 94], [76, 79, 81, 82, 84, 85, 87, 86, 88, 89, 90, 89]], ['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12']);
+      drawBarChart('fillChart', [96, 91, 88, 84], ['HVAC', 'Elec', 'Plumb', 'Mech'], [
+        ['rgba(119,168,255,0.95)', 'rgba(119,168,255,0.18)'],
+        ['rgba(102,225,199,0.95)', 'rgba(102,225,199,0.16)'],
+        ['rgba(181,136,255,0.95)', 'rgba(181,136,255,0.18)'],
+        ['rgba(255,191,99,0.95)', 'rgba(255,191,99,0.16)']
+      ]);
+      drawDonut('revenueChart', [
+        { label: 'Subscription', value: 24 },
+        { label: 'Dispatch fee', value: 31 },
+        { label: 'Managed margin', value: 33 },
+        { label: 'Expert desk', value: 12 }
+      ], ['rgba(119,168,255,0.95)', 'rgba(102,225,199,0.95)', 'rgba(181,136,255,0.95)', 'rgba(255,191,99,0.95)']);
+    }
+
+    renderWorkorders();
+    renderCharts();
+    window.addEventListener('resize', renderCharts);
+  </script>
+</body>
+</html>

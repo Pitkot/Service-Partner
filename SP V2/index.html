@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Partner V2 — Mockup 3 modułów</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__dot"></div>
+          <div>
+            <strong>Service Partner</strong>
+            <p>SP V2 Mockup</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Moduły aplikacji">
+          <button class="nav__btn is-active" data-module="operator">Operator</button>
+          <button class="nav__btn" data-module="serwisant">Serwisant / Wykonawca</button>
+          <button class="nav__btn" data-module="klient">Klient / Zamawiający</button>
+        </nav>
+
+        <div class="sidebar__foot">
+          <p><span class="chip chip--ok">MVP</span> 3 moduły + tabele</p>
+          <small>Tylko mockup UI/UX (bez backendu)</small>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h1 id="module-title">Operator</h1>
+            <p id="module-subtitle">Panel operacyjny i kontrola jakości platformy.</p>
+          </div>
+
+          <div class="topbar__actions">
+            <input type="search" placeholder="Szukaj po rekordach..." id="global-search" />
+            <div class="state-switch" role="group" aria-label="Stany widoku">
+              <button class="state-btn is-active" data-state="normal">Normal</button>
+              <button class="state-btn" data-state="loading">Loading</button>
+              <button class="state-btn" data-state="empty">Empty</button>
+              <button class="state-btn" data-state="error">Error</button>
+            </div>
+          </div>
+        </header>
+
+        <section id="error-banner" class="error-banner hidden" aria-live="polite"></section>
+
+        <section id="content" class="content" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>

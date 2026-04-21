@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Partner V3 — Premium Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">SP</div>
+          <div>
+            <p class="brand-kicker">Service Partner</p>
+            <h1>V3 Mockup</h1>
+          </div>
+        </div>
+
+        <nav class="module-switch" id="moduleSwitch"></nav>
+
+        <section>
+          <h2 class="section-title">Ekrany modułu</h2>
+          <ul id="screenList" class="screen-list"></ul>
+        </section>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="kicker" id="activeModuleLabel">Moduł</p>
+            <h2 id="activeScreenTitle">Ekran</h2>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="state-select-wrap">
+              Stan ekranu
+              <select id="uiStateSelect" class="state-select">
+                <option value="normal">Normal</option>
+                <option value="loading">Loading</option>
+                <option value="empty">Empty</option>
+                <option value="error">Error</option>
+                <option value="partial">Partial data</option>
+                <option value="success">Success</option>
+              </select>
+            </label>
+            <button id="quickActionsBtn" class="btn btn-secondary">Szybkie akcje</button>
+          </div>
+        </header>
+
+        <main id="screenContent" class="screen-content"></main>
+      </div>
+    </div>
+
+    <div id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h3>Drawer — Szybkie akcje</h3>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="Zamknij">✕</button>
+      </div>
+      <div class="drawer-body">
+        <button class="btn btn-primary critical" data-modal="confirmAction">Przypisz serwisanta</button>
+        <button class="btn btn-secondary">Uruchom eskalację</button>
+        <button class="btn btn-secondary">Zmień priorytet</button>
+        <button class="btn btn-secondary">Poproś o uzupełnienie</button>
+      </div>
+    </div>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Potwierdzenie akcji krytycznej</h3>
+        <p>
+          Czy na pewno chcesz wykonać tę operację? Akcje krytyczne są potwierdzane modalem.
+        </p>
+        <div class="modal-actions">
+          <button id="cancelModalBtn" class="btn btn-secondary">Anuluj</button>
+          <button id="confirmModalBtn" class="btn btn-primary">Potwierdź</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

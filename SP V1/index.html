@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Partner — Premium GUI Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="logo">SP</div>
+        <div>
+          <strong>Service Partner</strong>
+          <p>Premium Control Suite</p>
+        </div>
+      </div>
+
+      <nav class="menu" id="menu">
+        <button class="menu-item active" data-screen="operator">Operator — Control Tower</button>
+        <button class="menu-item" data-screen="technician">Serwisant — Dashboard</button>
+        <button class="menu-item" data-screen="client">Klient — Dashboard</button>
+        <button class="menu-item" data-screen="search">Wyszukiwarka wykonawców</button>
+        <button class="menu-item" data-screen="wizard">Kreator zgłoszenia</button>
+        <button class="menu-item" data-screen="tracking">Monitorowanie realizacji</button>
+      </nav>
+
+      <section class="action-center glass-soft">
+        <h4>Action Center</h4>
+        <ul>
+          <li><span class="chip warning">Pilne</span> 7 zleceń zagrożonych SLA</li>
+          <li><span class="chip danger">Spór</span> 2 reklamacje do mediacji</li>
+          <li><span class="chip info">Dok.</span> 14 certyfikatów wygasa &lt; 7 dni</li>
+          <li><span class="chip warning">SLA</span> 4 wizyty on-site przekroczą ETA &lt; 60 min</li>
+          <li><span class="chip info">KYC</span> 9 profili oczekuje na finalną weryfikację</li>
+          <li><span class="chip danger">Finanse</span> 6 wypłat zablokowanych przez spory</li>
+          <li><span class="chip info">Akcept.</span> 11 wycen niestandardowych czeka na decyzję</li>
+          <li><span class="chip warning">Ryzyko</span> 5 wykonawców ze spadkiem jakości tyg./tyg.</li>
+          <li><span class="chip info">Audyt</span> 18 raportów terenowych do kontroli jakości</li>
+          <li><span class="chip warning">Dok.</span> 22 polisy OC wygasają w 14 dni</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar glass">
+        <div>
+          <h1 id="screenTitle">Operator — Control Tower</h1>
+          <p class="subtitle">Enterprise Premium UI • tryb demonstracyjny</p>
+        </div>
+        <div class="top-actions">
+          <input id="globalSearch" class="search-input" placeholder="Wyszukaj: zlecenie, klient, wykonawca..." />
+          <button class="btn ghost">Powiadomienia</button>
+          <button class="btn primary">Szybka akcja</button>
+        </div>
+      </header>
+
+      <section class="screen active" id="operator">
+        <div class="kpi-grid" id="operatorKpis"></div>
+        <div class="two-col">
+          <article class="panel glass-soft">
+            <h3>Heatmapa ryzyka (regiony)</h3>
+            <div class="heatmap">
+              <div class="heat high">DE / HVAC</div>
+              <div class="heat med">PL / Automatyka</div>
+              <div class="heat low">CZ / Chłodnictwo</div>
+              <div class="heat high">FR / MedTech</div>
+              <div class="heat med">RO / FM</div>
+              <div class="heat low">ES / OZE</div>
+            </div>
+          </article>
+          <article class="panel glass-soft">
+            <h3>Alerty operacyjne</h3>
+            <table class="table">
+              <thead><tr><th>Typ</th><th>Obiekt</th><th>SLA</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Krytyczne</td><td>Plant A-17</td><td>1h 20m</td><td><span class="chip warning">Ryzyko</span></td></tr>
+                <tr><td>Spór</td><td>Order #48291</td><td>24h</td><td><span class="chip danger">Mediacja</span></td></tr>
+                <tr><td>Dokument</td><td>Tech: Hansen</td><td>3 dni</td><td><span class="chip info">Weryfikacja</span></td></tr>
+                <tr><td>Finanse</td><td>Payout #7781</td><td>8h</td><td><span class="chip warning">Wstrzymane</span></td></tr>
+                <tr><td>Krytyczne</td><td>DC East-04</td><td>45m</td><td><span class="chip danger">Eskalacja</span></td></tr>
+                <tr><td>KYC</td><td>Nordic Flow GmbH</td><td>12h</td><td><span class="chip info">Review</span></td></tr>
+                <tr><td>Jakość</td><td>Report #QA-331</td><td>6h</td><td><span class="chip warning">Do audytu</span></td></tr>
+                <tr><td>SLA</td><td>Order #48302</td><td>2h</td><td><span class="chip warning">Ryzyko</span></td></tr>
+                <tr><td>Spór</td><td>Order #47990</td><td>18h</td><td><span class="chip danger">Mediacja</span></td></tr>
+                <tr><td>Dokument</td><td>Tech: M. Rossi</td><td>2 dni</td><td><span class="chip info">Braki</span></td></tr>
+                <tr><td>Zgodność</td><td>VAT DE-PL batch</td><td>10h</td><td><span class="chip warning">Weryfikacja</span></td></tr>
+                <tr><td>Krytyczne</td><td>Pharma Site B</td><td>35m</td><td><span class="chip danger">P1</span></td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="technician">
+        <div class="kpi-grid" id="techKpis"></div>
+        <div class="two-col">
+          <article class="panel glass-soft">
+            <h3>Propozycje zleceń</h3>
+            <div class="card-list">
+              <div class="task-card">
+                <strong>Naprawa agregatu • Berlin</strong>
+                <p>Match score: 92% • Tryb: lokalny</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Negocjuj termin</button></div>
+              </div>
+              <div class="task-card">
+                <strong>Diagnostyka PLC • Warszawa</strong>
+                <p>Match score: 88% • Tryb: mieszany</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Zapytaj o dane</button></div>
+              </div>
+              <div class="task-card">
+                <strong>Awaria chłodni • Rotterdam</strong>
+                <p>Match score: 95% • Tryb: lokalny • SLA: 2h</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Poproś o części</button></div>
+              </div>
+              <div class="task-card">
+                <strong>Serwis UPS • Praga</strong>
+                <p>Match score: 84% • Tryb: mieszany • SLA: 6h</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Zaproponuj termin</button></div>
+              </div>
+              <div class="task-card">
+                <strong>Kalibracja linii • Brno</strong>
+                <p>Match score: 81% • Tryb: lokalny • SLA: 24h</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Dopytaj o zakres</button></div>
+              </div>
+              <div class="task-card">
+                <strong>Diagnostyka zdalna SCADA • Lyon</strong>
+                <p>Match score: 90% • Tryb: zdalny • SLA: 1h</p>
+                <div class="inline-actions"><button class="btn primary small">Akceptuj</button><button class="btn ghost small">Uruchom sesję</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel glass-soft">
+            <h3>Profile Completeness Coach</h3>
+            <div class="progress-wrap">
+              <div class="progress"><span style="width:78%"></span></div>
+              <p>Kompletność profilu: <strong>78%</strong></p>
+              <ul>
+                <li>Dodaj certyfikat LOTO (zwiększy ranking o ~6%)</li>
+                <li>Uzupełnij portfolio o 2 realizacje HVAC</li>
+                <li>Potwierdź gotowość weekendową</li>
+                <li>Dodaj referencje klienta z branży spożywczej</li>
+                <li>Uzupełnij stawkę nocną i ekspresową</li>
+                <li>Przypisz ważność certyfikatu F-Gaz</li>
+                <li>Zaktualizuj obszar działania o BE/NL</li>
+                <li>Dodaj 3 zdjęcia raportowe „przed/po”</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="client">
+        <div class="kpi-grid" id="clientKpis"></div>
+        <div class="two-col">
+          <article class="panel glass-soft">
+            <h3>Budżet i koszty</h3>
+            <div class="bar-chart">
+              <div class="bar" style="--h:75%"><span>Q1</span></div>
+              <div class="bar" style="--h:56%"><span>Q2</span></div>
+              <div class="bar" style="--h:84%"><span>Q3</span></div>
+              <div class="bar" style="--h:66%"><span>Q4</span></div>
+            </div>
+          </article>
+          <article class="panel glass-soft">
+            <h3>Zgłoszenia krytyczne</h3>
+            <ul class="events">
+              <li><span class="dot critical"></span> Linia pakowania #4 — przestój 17 min</li>
+              <li><span class="dot warning"></span> Chiller #2 — wzrost temperatury</li>
+              <li><span class="dot info"></span> Planned maintenance — jutro 08:00</li>
+              <li><span class="dot warning"></span> Magazyn DC North — alarm wilgotności</li>
+              <li><span class="dot info"></span> Akceptacja wyceny #RFQ-1987 oczekuje</li>
+              <li><span class="dot critical"></span> Linia napełniania #2 — stop awaryjny</li>
+              <li><span class="dot info"></span> Przegląd okresowy HVAC — poniedziałek 06:00</li>
+              <li><span class="dot warning"></span> Budżet OPEX 93% planu miesięcznego</li>
+              <li><span class="dot info"></span> Wymagany podpis odbioru dla 3 zleceń</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="search">
+        <article class="panel glass-soft">
+          <div class="search-grid">
+            <input id="fSpecialization" placeholder="Specjalizacja (np. HVAC)" />
+            <input id="fCountry" placeholder="Kraj (np. DE)" />
+            <select id="fMode">
+              <option value="">Tryb pracy (dowolny)</option>
+              <option value="zdalny">Zdalny</option>
+              <option value="lokalny">Lokalny</option>
+              <option value="mieszany">Mieszany</option>
+            </select>
+            <button class="btn primary" id="runFilters">Filtruj</button>
+          </div>
+        </article>
+
+        <div class="two-col">
+          <article class="panel glass-soft">
+            <h3>Wyniki wykonawców</h3>
+            <div id="providers" class="card-list"></div>
+          </article>
+
+          <article class="panel glass-soft">
+            <h3>Porównanie side-by-side</h3>
+            <div id="comparison" class="compare-box">Wybierz 2 wykonawców do porównania.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="wizard">
+        <article class="panel glass-soft">
+          <h3>Kreator zgłoszenia (multi-step)</h3>
+          <div class="wizard-head">
+            <div class="progress"><span id="wizardProgress" style="width:25%"></span></div>
+            <small id="wizardStepLabel">Krok 1/4: Lokalizacja i urządzenie</small>
+          </div>
+          <div id="wizardContent" class="wizard-content"></div>
+          <div class="wizard-actions">
+            <button id="prevStep" class="btn ghost">Wstecz</button>
+            <button id="nextStep" class="btn primary">Dalej</button>
+          </div>
+          <div id="wizardToast" class="toast">✅ Zgłoszenie zapisane jako draft.</div>
+        </article>
+      </section>
+
+      <section class="screen" id="tracking">
+        <article class="panel glass-soft">
+          <h3>Monitorowanie realizacji — Zlecenie #48291</h3>
+          <div class="timeline">
+            <div class="t-item done"><span>08:12</span><p>Check-in serwisanta</p></div>
+            <div class="t-item done"><span>08:38</span><p>Diagnostyka zakończona</p></div>
+            <div class="t-item active"><span>09:25</span><p>Wymiana komponentu — w toku</p></div>
+            <div class="t-item active"><span>09:42</span><p>Test szczelności układu — w toku</p></div>
+            <div class="t-item"><span>ETA 10:10</span><p>Test końcowy i raport</p></div>
+            <div class="t-item"><span>ETA 10:16</span><p>Upload zdjęć i checklisty BHP</p></div>
+            <div class="t-item"><span>ETA 10:20</span><p>Weryfikacja kosztów dodatkowych</p></div>
+            <div class="t-item"><span>ETA 10:30</span><p>Podpis odbioru</p></div>
+            <div class="t-item"><span>ETA 10:36</span><p>Zamknięcie zlecenia i status „done”</p></div>
+            <div class="t-item"><span>ETA 10:45</span><p>Uruchomienie rozliczenia automatycznego</p></div>
+          </div>
+          <div class="inline-actions mt-16">
+            <button class="btn ghost">Pokaż zdjęcia przed/po</button>
+            <button class="btn ghost">Eskaluj</button>
+            <button class="btn primary">Akceptuj koszt dodatkowy</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
